@@ -1,0 +1,601 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.wmde-markdown-var .cm-editor {
+  padding-left: 2.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 90%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 220 10% 90%;
+
+    --popover: 220 18% 14%;
+    --popover-foreground: 220 10% 90%;
+
+    --primary: 160 60% 45%;
+    --primary-foreground: 220 20% 5%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 220 10% 85%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 200 70% 50%;
+    --accent-foreground: 220 20% 5%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 160 60% 45%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 220 10% 80%;
+    --sidebar-primary: 160 60% 45%;
+    --sidebar-primary-foreground: 220 20% 5%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 160 60% 45%;
+
+    /* Custom tokens */
+    --editor-bg: 220 18% 11%;
+    --folder-icon: 45 80% 55%;
+    --note-icon: 200 60% 55%;
+    --success: 160 60% 45%;
+    --warning: 45 90% 55%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 90%;
+  }
+
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 160 60% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 200 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 92%;
+    --ring: 160 60% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 20% 15%;
+    --sidebar-primary: 160 60% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 93%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 220 15% 88%;
+    --sidebar-ring: 160 60% 45%;
+
+    /* Custom tokens */
+    --editor-bg: 0 0% 99%;
+    --folder-icon: 45 80% 45%;
+    --note-icon: 200 60% 45%;
+    --success: 160 60% 45%;
+    --warning: 45 90% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Markdown editor styling */
+  .w-md-editor {
+    --color-canvas-default: hsl(var(--editor-bg)) !important;
+    --color-fg-default: hsl(var(--foreground)) !important;
+    --color-border-default: hsl(var(--border)) !important;
+    background-color: hsl(var(--editor-bg)) !important;
+    color: hsl(var(--foreground)) !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .w-md-editor-text-pre>code,
+  .w-md-editor-text-input {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    padding: 16px 24px !important;
+  }
+
+  /* Ensure the actual CodeMirror content isn't flush to the left edge */
+  .w-md-editor .cm-content {
+    padding: 16px 24px !important;
+  }
+
+  /* Mobile: slightly tighter padding */
+  @media (max-width: 767px) {
+    .w-md-editor .cm-content {
+      padding: 16px 16px !important;
+    }
+
+    .wmde-markdown {
+      padding: 16px 16px !important;
+    }
+  }
+
+  .w-md-editor-text-pre {
+    padding: 0 !important;
+  }
+
+  .w-md-editor-toolbar {
+    background-color: hsl(var(--card)) !important;
+    border-bottom: 1px solid hsl(var(--border)) !important;
+  }
+
+  .w-md-editor-toolbar li>button {
+    color: hsl(var(--muted-foreground)) !important;
+  }
+
+  .w-md-editor-toolbar li>button:hover {
+    color: hsl(var(--foreground)) !important;
+    background-color: hsl(var(--muted)) !important;
+  }
+
+  .wmde-markdown {
+    background-color: transparent !important;
+    color: hsl(var(--foreground)) !important;
+    font-family: 'Inter', sans-serif !important;
+    padding: 16px 24px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* GitHub-style colorful headings */
+  .wmde-markdown h1 {
+    color: #58a6ff !important;
+    border-bottom: 1px solid hsl(var(--border)) !important;
+    padding-bottom: 0.3em !important;
+    font-size: 2em !important;
+    font-weight: 600 !important;
+    margin-top: 24px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .wmde-markdown h2 {
+    color: #7ee787 !important;
+    border-bottom: 1px solid hsl(var(--border)) !important;
+    padding-bottom: 0.3em !important;
+    font-size: 1.5em !important;
+    font-weight: 600 !important;
+    margin-top: 24px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .wmde-markdown h3 {
+    color: #d2a8ff !important;
+    font-size: 1.25em !important;
+    font-weight: 600 !important;
+    margin-top: 24px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .wmde-markdown h4 {
+    color: #ffa657 !important;
+    font-size: 1em !important;
+    font-weight: 600 !important;
+    margin-top: 24px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .wmde-markdown h5 {
+    color: #ff7b72 !important;
+    font-size: 0.875em !important;
+    font-weight: 600 !important;
+    margin-top: 24px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .wmde-markdown h6 {
+    color: #79c0ff !important;
+    font-size: 0.85em !important;
+    font-weight: 600 !important;
+    margin-top: 24px !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* GitHub-style inline code */
+  .wmde-markdown code {
+    background-color: rgba(110, 118, 129, 0.4) !important;
+    color: #e6edf3 !important;
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+    padding: 0.2em 0.4em !important;
+    border-radius: 6px !important;
+    font-size: 85% !important;
+  }
+
+  /* Knowledge Base highlights (when opening a note from Sources) */
+  .wmde-markdown mark.kb-highlight {
+    background: rgba(250, 204, 21, 0.35) !important;
+    color: inherit !important;
+    padding: 0.05em 0.15em !important;
+    border-radius: 0.25em !important;
+  }
+
+  /* GitHub-style code blocks */
+  .wmde-markdown pre {
+    background-color: #161b22 !important;
+    border-radius: 6px !important;
+    padding: 16px !important;
+    overflow: auto !important;
+    margin: 16px 0 !important;
+    border: 1px solid #30363d !important;
+  }
+
+  .wmde-markdown pre code {
+    background-color: transparent !important;
+    color: #e6edf3 !important;
+    padding: 0 !important;
+    font-size: 85% !important;
+    line-height: 1.45 !important;
+  }
+
+  .wmde-markdown a {
+    color: #58a6ff !important;
+    text-decoration: none !important;
+  }
+
+  .wmde-markdown a:hover {
+    text-decoration: underline !important;
+  }
+
+  .wmde-markdown blockquote {
+    border-left: 4px solid #3fb950 !important;
+    color: #8b949e !important;
+    padding: 0.5em 1em !important;
+    margin: 16px 0 !important;
+    background-color: rgba(56, 139, 253, 0.1) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .wmde-markdown ul,
+  .wmde-markdown ol {
+    padding-left: 2em !important;
+    margin: 16px 0 !important;
+  }
+
+  .wmde-markdown li {
+    margin: 4px 0 !important;
+  }
+
+  .wmde-markdown hr {
+    height: 0.25em !important;
+    padding: 0 !important;
+    margin: 24px 0 !important;
+    background-color: #30363d !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+  }
+
+  .wmde-markdown table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin: 16px 0 !important;
+  }
+
+  .wmde-markdown th,
+  .wmde-markdown td {
+    padding: 6px 13px !important;
+    border: 1px solid #30363d !important;
+  }
+
+  .wmde-markdown th {
+    font-weight: 600 !important;
+    background-color: rgba(110, 118, 129, 0.2) !important;
+  }
+
+  .wmde-markdown tr:nth-child(2n) {
+    background-color: rgba(110, 118, 129, 0.1) !important;
+  }
+
+  /* Editor text area padding */
+  .w-md-editor-text,
+  .w-md-editor-text-input {
+    padding: 16px 24px !important;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+
+  /* Markdown editor container fixes - Equal height for editor and preview */
+  .w-md-editor {
+    overflow: hidden !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .w-md-editor-content {
+    overflow: hidden !important;
+    height: 100% !important;
+    flex: 1 !important;
+    display: flex !important;
+  }
+
+  /* Force both editor and preview to have equal heights */
+  .w-md-editor-input,
+  .w-md-editor-preview {
+    flex: 1 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .w-md-editor-text,
+  .w-md-editor-preview>div {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+
+  .w-md-editor-area {
+    height: 100% !important;
+    display: flex !important;
+  }
+
+  .wmde-markdown,
+  .wmde-markdown-var {
+    overflow-y: auto !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  /* Ensure text input area matches preview height exactly */
+  .w-md-editor-text-pre,
+  .w-md-editor-text-input {
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  /* More specific rules with custom wrapper for equal heights */
+  .editor-equal-height .w-md-editor {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .editor-equal-height .w-md-editor-content {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: stretch !important;
+  }
+
+  /*
+   * IMPORTANT: Only force a 50/50 split on desktop.
+   * On mobile we hide the preview pane, and these rules would otherwise
+   * constrain the editor input to 50% width (making it look centered/narrow).
+   */
+  @media (min-width: 768px) {
+    .editor-equal-height .w-md-editor-input,
+    .editor-equal-height .w-md-editor-preview {
+      flex: 1 1 50% !important;
+      width: 50% !important;
+      max-width: 50% !important;
+    }
+
+    /* Remove margins that might cause misalignment (keep padding for readability) */
+    .editor-equal-height .w-md-editor-input>*,
+    .editor-equal-height .w-md-editor-preview>* {
+      margin: 0 !important;
+    }
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-subtle {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.2s ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Theme transition styles */
+html,
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Enable slightly broader transitions only during theme toggle (prevents flicker, stays subtle) */
+.theme-animating,
+.theme-animating * {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .theme-animating,
+  .theme-animating * {
+    transition: none !important;
+  }
+}
+
+/* Light mode specific editor styles - GitHub Light Theme */
+.light .w-md-editor {
+  --color-canvas-default: #ffffff !important;
+  --color-fg-default: #24292f !important;
+  --color-border-default: #d0d7de !important;
+}
+
+.light .w-md-editor-text-input,
+.light .w-md-editor-text-pre {
+  color: #24292f !important;
+}
+
+.light .wmde-markdown {
+  color: #24292f !important;
+}
+
+/* Light mode colorful headings */
+.light .wmde-markdown h1 {
+  color: #0969da !important;
+}
+
+.light .wmde-markdown h2 {
+  color: #1a7f37 !important;
+}
+
+.light .wmde-markdown h3 {
+  color: #8250df !important;
+}
+
+.light .wmde-markdown h4 {
+  color: #bf8700 !important;
+}
+
+.light .wmde-markdown h5 {
+  color: #cf222e !important;
+}
+
+.light .wmde-markdown h6 {
+  color: #0550ae !important;
+}
+
+.light .wmde-markdown code {
+  background-color: rgba(175, 184, 193, 0.2) !important;
+  color: #24292f !important;
+}
+
+.light .wmde-markdown pre {
+  background-color: #f6f8fa !important;
+  border: 1px solid #d0d7de !important;
+}
+
+.light .wmde-markdown pre code {
+  color: #24292f !important;
+  background-color: transparent !important;
+}
+
+.light .wmde-markdown blockquote {
+  border-left-color: #1a7f37 !important;
+  background-color: rgba(234, 238, 242, 0.5) !important;
+  color: #57606a !important;
+}
+
+.light .wmde-markdown a {
+  color: #0969da !important;
+}
+
+.light .wmde-markdown hr {
+  background-color: #d0d7de !important;
+}
+
+.light .wmde-markdown th,
+.light .wmde-markdown td {
+  border-color: #d0d7de !important;
+}
+
+.light .wmde-markdown th {
+  background-color: #f6f8fa !important;
+}
+
+.light .wmde-markdown tr:nth-child(2n) {
+  background-color: #f6f8fa !important;
+}
